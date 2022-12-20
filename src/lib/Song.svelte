@@ -17,11 +17,11 @@
     </span>
     {#if isPlaying}
         <img height={50} src={wave} alt=''/>
-    {:else}
-        <button>
-            <img height={50} src={play} alt='' on:click={onClick}/>
-        </button>
     {/if}
+    
+    <button on:click={onClick} disabled={isPlaying}>
+        <img height={50} src={play} alt=''/>
+    </button>
 </li>
 
 <style>
@@ -48,6 +48,10 @@
     }
     button:hover {
         background: var(--main);
+    }
+    button:disabled {
+        opacity: 0.2;
+        cursor: not-allowed;
     }
     img {
         vertical-align: middle;

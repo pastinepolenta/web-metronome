@@ -1,22 +1,39 @@
 <script lang="ts">
   import Playlist from './lib/Playlist.svelte'
-  let selectedSong;
+  let selectedSong: string
+  let audioContext
+  let oscillator: OscillatorNode
   let interval
-  const audio = new Audio('/sounds/stick.mp3');
 
-	const handleClick = ({ id, bpm}) => {
-    audio.pause()
+  const playSound = () => {
+    if (oscillator) {
+      oscillator.stop()
+      oscillator.disconnect()
+    }
+    oscillator = audioContext.createOscillator();
+    oscillator.type = 'sawtooth'
+    oscillator.frequency.setValueAtTime(1000, audioContext.currentTime); 
+    oscillator.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.005);
+  }
+
+  const loopSound = (bpm) => {
+    playSound()
     clearInterval(interval)
-		selectedSong = id
-    audio.play();
-    interval = setInterval(() => {
-      audio.pause()
-      audio.play()
-    }, 60 * 1000 / bpm)
-	}
+    interval = setInterval(playSound, 60 * 1000 / bpm)
+  }
 
-  const stop = (event) => {
-    audio.pause()
+  const handleClick = ({ id, bpm }) => {
+    if (!audioContext) {
+      audioContext = new AudioContext();
+    }
+    selectedSong = id
+    loopSound(bpm)
+  }
+
+  const handleStop = () => {
+    oscillator.stop()
     selectedSong = undefined
     clearInterval(interval)
   }
@@ -49,7 +66,7 @@
     songs={songs}
     onClick={handleClick}
   />
-  <button class='stop' on:click={stop}>STOP</button>
+  <button class='stop' on:click={handleStop}>STOP</button>
 </main>
 
 <style>
