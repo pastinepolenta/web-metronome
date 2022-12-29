@@ -1,5 +1,6 @@
 <script lang="ts">
   import Playlist from './lib/Playlist.svelte'
+  import songs from './data/songs'
   let selectedSong: string
   let audioContext
   let oscillator: OscillatorNode
@@ -24,11 +25,11 @@
     interval = setInterval(playSound, 60 * 1000 / bpm)
   }
 
-  const handleClick = ({ id, bpm }) => {
+  const handleClick = ({ title, bpm }) => {
     if (!audioContext) {
       audioContext = new AudioContext();
     }
-    selectedSong = id
+    selectedSong = title
     loopSound(bpm)
   }
 
@@ -37,27 +38,6 @@
     selectedSong = undefined
     clearInterval(interval)
   }
-
-  let songs: Song[] = [
-    {
-      id: 1,
-      name: 'Celebrity skin',
-      band: 'Hole',
-      bpm: 134
-    },
-    {
-      id: 2,
-      name: 'Fat lip',
-      band: 'Sam 41',
-      bpm: 98
-    },
-    {
-      id: 3,
-      name: "What's my age again",
-      band: 'Blink 182',
-      bpm: 160,
-    }
-  ]
 </script>
 
 <main>
@@ -85,5 +65,6 @@
     padding: 0.5rem;
     border-radius: 2px;
     display: block;
+    font-size: 1.5rem;
   }
 </style>

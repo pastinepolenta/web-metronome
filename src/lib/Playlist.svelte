@@ -1,6 +1,6 @@
 <script lang="ts">
   import SongComponent from './Song.svelte'
-  export let songs: Song[]
+  export let songs: PlaylistItem[]
   export let onClick
   export let selectedSong
 </script>
@@ -8,10 +8,10 @@
 <ul>
 	{#each songs as song}
 		<SongComponent
-      name={song.name}
-      band={song.band}
+      title={song.title}
+      artist={song.artist}
       bpm={song.bpm}
-      isPlaying={selectedSong === song.id}
+      isPlaying={selectedSong === song.title}
       onClick={() => {
         onClick(song)
       }}
@@ -21,6 +21,6 @@
 
 <style>
   ul {
-    margin-bottom: 1rem;
+    margin-bottom: 4rem;
   }
 </style>

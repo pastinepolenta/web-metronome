@@ -1,37 +1,41 @@
 <script lang="ts">
+    import Playlist from "./Playlist.svelte";
+
+
     let wave = '/images/wave.gif'
     let play = '/images/play.svg'
     export let onClick
-    export let name: Song['name']
-    export let band: Song['band']
-    export let bpm: Song['bpm']
-    export let isPlaying: Song['isPlaying'] = false
+    export let title: PlaylistItem['title']
+    export let artist: PlaylistItem['artist']
+    export let bpm: PlaylistItem['bpm']
+    export let isPlaying: PlaylistItem['isPlaying'] = false
 </script>
 
 
 <li class='song {isPlaying ? 'active' : ''}'>
     <span class='info'>
-        {name},
-        {band}
+        {title.slice(0, 18)}{title.length > 18 ? '...' : ''},
+        {artist}
         ({bpm})
     </span>
     {#if isPlaying}
-        <img height={50} src={wave} alt=''/>
+        <img height={30} src={wave} alt=''/>
     {/if}
     
     <button on:click={onClick} disabled={isPlaying}>
-        <img height={50} src={play} alt=''/>
+        <img height={30} src={play} alt=''/>
     </button>
 </li>
 
 <style>
     .song {
-        padding: 0.5rem;
+        padding: 0.1rem 0.5rem;
         background: black;
         margin: 0.1rem;
         display: flex;
         align-items: center;
-        height: 2.5rem;
+        font-size: 1rem;
+        line-height: 1.3;
     }
     .song.active {
         background-color: var(--main);
