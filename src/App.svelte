@@ -5,7 +5,7 @@
   let audioContext
   let oscillator: OscillatorNode
   let interval
-
+  
   const playSound = () => {
     if (oscillator) {
       oscillator.stop()
