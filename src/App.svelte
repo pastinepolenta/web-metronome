@@ -11,25 +11,27 @@
     audioContext = new AudioContext();
     oscillator = audioContext.createOscillator();
     gainNode = audioContext.createGain();
-    oscillator.type = 'sawtooth'
-    oscillator.frequency.setValueAtTime(800, audioContext.currentTime); 
+    oscillator.type = 'sine'
+    oscillator.frequency.setValueAtTime(900, audioContext.currentTime); 
     oscillator.connect(gainNode)
     gainNode.connect(audioContext.destination);
     gainNode.gain.setValueAtTime(0, audioContext.currentTime)
-    oscillator.start()
   }
 
   const loopSound = (bpm) => {
     createAudioNodes()
-    let delta = 60 / bpm
-    let noteLength = 0.05
-    gainNode.gain.setValueAtTime(1, audioContext.currentTime)
-    gainNode.gain.setValueAtTime(0, audioContext.currentTime + noteLength)
-    for (var i = 1; i < bpm * 10; i++) {
+    const delta = 60 / bpm
+    const noteLength = 0.025
+    const maximumSongMinutes = 5
+    const now = audioContext.currentTime
+    gainNode.gain.setValueAtTime(1, now)
+    gainNode.gain.setValueAtTime(0, now + noteLength)
+    for (var i = 1; i < bpm * maximumSongMinutes; i++) {
       const currentDelta = delta * i
-      gainNode.gain.setValueAtTime(1, audioContext.currentTime + currentDelta)
-      gainNode.gain.setValueAtTime(0, audioContext.currentTime + currentDelta + noteLength)
+      gainNode.gain.setValueAtTime(1, now + currentDelta)
+      gainNode.gain.setValueAtTime(0, now + currentDelta + noteLength)
     }
+    oscillator.start()
   }
 
   const handleClick = ({ title, bpm }) => {
