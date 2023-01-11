@@ -100,6 +100,12 @@ const songs: PlaylistItem[] = [
         "artist": "Foo Fighters",
         "bpm": 174,
         "position": 18
+    },
+    {
+        "title": "Song 2",
+        "artist": "Blur",
+        "bpm": 130,
+        "position": 19
     }
 ]
 
