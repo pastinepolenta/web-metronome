@@ -22,7 +22,7 @@
     createAudioNodes()
     const delta = 60 / bpm
     const noteLength = 0.025
-    const maximumSongMinutes = 5
+    const maximumSongMinutes = 15
     const now = audioContext.currentTime
     gainNode.gain.setValueAtTime(1, now)
     gainNode.gain.setValueAtTime(0, now + noteLength)

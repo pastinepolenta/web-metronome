@@ -3,10 +3,15 @@
   export let songs: PlaylistItem[]
   export let onClick
   export let selectedSong
+  const byPosition = (a, b) => a.position - b.position
+  let sortedSongs = songs.sort(byPosition)
 </script>
 
 <ul>
-	{#each songs as song}
+	{#each sortedSongs as song}
+    {#if song.position === 100}
+      <li>BREAK</li>
+    {/if}
 		<SongComponent
       title={song.title}
       artist={song.artist}

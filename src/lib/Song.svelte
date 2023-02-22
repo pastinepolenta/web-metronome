@@ -1,7 +1,4 @@
 <script lang="ts">
-    import Playlist from "./Playlist.svelte";
-
-
     let wave = '/images/wave.gif'
     let play = '/images/play.svg'
     export let onClick
@@ -13,6 +10,9 @@
 
 
 <li class='song {isPlaying ? 'active' : ''}'>
+    <button on:click={onClick} disabled={isPlaying}>
+        <img height={30} src={play} alt=''/>
+    </button>
     <span class='info'>
         {title.slice(0, 18)}{title.length > 18 ? '...' : ''},
         {artist}
@@ -21,10 +21,6 @@
     {#if isPlaying}
         <img height={30} src={wave} alt=''/>
     {/if}
-    
-    <button on:click={onClick} disabled={isPlaying}>
-        <img height={30} src={play} alt=''/>
-    </button>
 </li>
 
 <style>
