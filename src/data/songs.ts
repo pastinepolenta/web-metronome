@@ -3,55 +3,55 @@ const songs: PlaylistItem[] = [
         "title": "Celebrity skin",
         "artist": "Hole",
         "bpm": 134,
-        "position": 1
+        "position": 10
     },
     {
         "title": "My own worst enemy",
         "artist": "Lit",
         "bpm": 103,
-        "position": 2
+        "position": 85
     },
     {
         "title": "First date",
         "artist": "Blink 182",
         "bpm": 96,
-        "position": 3
+        "position": 30
     },
     {
         "title": "All star",
         "artist": "Smash Mouth",
         "bpm": 104,
-        "position": 5
+        "position": 50
     },
     {
         "title": "Supersonic",
         "artist": "Oasis",
         "bpm": 115,
-        "position": 6
+        "position": 60
     },
     {
         "title": "Teenage Dirtbag",
         "artist": "Wheatus",
         "bpm": 95,
-        "position": 7
+        "position": 70
     },
     {
         "title": "Parklife",
         "artist": "Blur",
         "bpm": 138,
-        "position": 4
+        "position": 40
     },
     {
         "title": "American idiot",
         "artist": "Green Day",
         "bpm": 186,
-        "position": 8
+        "position": 80
     },
     {
         "title": "I bet you look good on the dancefloor",
         "artist": "Arctic Monkeys",
         "bpm": 204,
-        "position": 9
+        "position": 90
     },
     {
         "title": "What's my age again",
@@ -93,7 +93,7 @@ const songs: PlaylistItem[] = [
         "title": "Over My Head",
         "artist": "Lit",
         "bpm": 95,
-        "position": 160
+        "position": 125
     },
     {
         "title": "Monkey Wrench",
