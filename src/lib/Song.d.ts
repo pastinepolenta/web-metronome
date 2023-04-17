@@ -10,6 +10,13 @@ interface Sortable {
 
 interface Playable {
     isPlaying?: boolean
+    isPaused?: boolean
+}
+
+interface Indexable {
+    index: number
 }
 
 type PlaylistItem = Song & Sortable & Playable
+
+type IndexedPlaylistItem = PlaylistItem & Indexable

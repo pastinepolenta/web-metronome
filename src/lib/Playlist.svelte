@@ -1,27 +1,27 @@
 <script lang="ts">
-  import SongComponent from './Song.svelte'
-  export let songs: PlaylistItem[]
-  export let onClick
-  export let selectedSong
-  const byPosition = (a, b) => a.position - b.position
-  let sortedSongs = songs.sort(byPosition)
+  import SongComponent from "./Song.svelte";
+  export let songs: PlaylistItem[];
+  export let onClick;
+  export let selectedItem: PlaylistItem | undefined;
+  export let isPaused: boolean;
 </script>
 
 <ul>
-	{#each sortedSongs as song}
-    {#if song.position === 100}
+  {#each songs as song}
+    <!-- {#if song.position === 100}
       <li>BREAK</li>
-    {/if}
-		<SongComponent
+    {/if} -->
+    <SongComponent
       title={song.title}
       artist={song.artist}
       bpm={song.bpm}
-      isPlaying={selectedSong === song.title}
+      isPlaying={selectedItem?.title === song.title}
+      {isPaused}
       onClick={() => {
-        onClick(song)
+        onClick(song);
       }}
     />
-	{/each}
+  {/each}
 </ul>
 
 <style>
