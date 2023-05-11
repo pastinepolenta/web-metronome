@@ -154,22 +154,24 @@
       {/if}
     </div>
     <div class="actions-right">
-      {#if selectedItem}
-        <button class="action" on:click={handlePrevious}>
-          <i class="fa-solid fa-backward-step" />
-        </button>
-        {#if isPaused}
-          <button class="action" on:click={handleResume}>
-            <i class="fa-regular fa-circle-play" />
+      {#if !isEditing}
+        {#if selectedItem}
+          <button class="action" on:click={handlePrevious}>
+            <i class="fa-solid fa-backward-step" />
           </button>
-        {:else}
-          <button class="action" on:click={handlePause}>
-            <i class="fa-regular fa-circle-pause" />
+          {#if isPaused}
+            <button class="action" on:click={handleResume}>
+              <i class="fa-regular fa-circle-play" />
+            </button>
+          {:else}
+            <button class="action" on:click={handlePause}>
+              <i class="fa-regular fa-circle-pause" />
+            </button>
+          {/if}
+          <button class="action" on:click={handleNext}>
+            <i class="fa-solid fa-forward-step" />
           </button>
         {/if}
-        <button class="action" on:click={handleNext}>
-          <i class="fa-solid fa-forward-step" />
-        </button>
       {/if}
     </div>
   </div>
@@ -208,12 +210,13 @@
     padding: 0.3rem 1rem;
     border-radius: 2px;
     display: block;
-    font-size: 3rem;
+    font-size: 6rem;
     box-sizing: border-box;
+    border-left: 1px solid white;
   }
 
   .action-small {
-    font-size: 1.5rem;
-    padding: 0.5rem;
+    font-size: 2rem;
+    padding: 0 1.5rem;
   }
 </style>
