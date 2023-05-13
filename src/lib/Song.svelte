@@ -29,7 +29,8 @@
 <style>
     .song {
         background: black;
-        padding: 0.3rem;
+        padding: 0.5rem;
+        padding-right: 0.1rem;
         margin: 0.1rem;
     }
     .song.active {

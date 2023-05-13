@@ -26,6 +26,6 @@
 
 <style>
   ul {
-    margin-bottom: 4rem;
+    margin-bottom: 10rem;
   }
 </style>
