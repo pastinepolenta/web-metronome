@@ -4,6 +4,20 @@
 
   const byPosition = (a, b) => a.position - b.position;
 
+  const CLICK_FREQUENCY = 1000;
+  const real = new Float32Array(2);
+  const imag = new Float32Array(2);
+  real[0] = 0;
+  real[1] = 1;
+  real[2] = .3;
+  real[3] = 1;
+  real[4] = 1;
+  imag[0] = 0;
+  imag[1] = -1;
+  imag[2] = .3;
+  imag[3] = -1;
+  imag[4] = -1;
+
   const prepareSongs = (songs) => {
     return songs.sort(byPosition).map((song: IndexedPlaylistItem, index) => ({
       ...song,
@@ -12,18 +26,18 @@
   };
 
   let sortedSongs: IndexedPlaylistItem[] = prepareSongs(initData());
-  let selectedItem: IndexedPlaylistItem | undefined;
+  let selectedItem: IndexedPlaylistItem | undefined = sortedSongs[0];
   let audioContext: AudioContext;
   let oscillator: OscillatorNode;
-  let isPaused: boolean = false;
+  let isPaused: boolean = true;
   let isEditing: boolean = false;
-
-  const CLICK_FREQUENCY = 900;
-
+  
   const createAudioNodes = () => {
     audioContext = new AudioContext();
     oscillator = audioContext.createOscillator();
-    oscillator.type = "square";
+    //oscillator.type = "custom";
+    const periodicWave = audioContext.createPeriodicWave(real, imag, { disableNormalization: true });
+    oscillator.setPeriodicWave(periodicWave)
     oscillator.frequency.setValueAtTime(
       CLICK_FREQUENCY,
       audioContext.currentTime
@@ -64,7 +78,7 @@
   };
 
   const handleResume = () => {
-    if (!selectedItem || !oscillator) {
+    if (!selectedItem) {
       return;
     }
     handlePlaylistSelection(selectedItem);
@@ -207,10 +221,10 @@
     background: transparent;
     color: white;
     border: 0 none;
-    padding: 0.3rem 1rem;
+    padding: 0.2rem .5rem;
     border-radius: 2px;
     display: block;
-    font-size: 6rem;
+    font-size: 4rem;
     box-sizing: border-box;
     border-left: 1px solid white;
   }
@@ -218,5 +232,37 @@
   .action-small {
     font-size: 2rem;
     padding: 0 1.5rem;
+  }
+
+  .fa-solid.fa-backward-step::before {
+    content: "⏮️"
+  }
+
+  .fa-solid.fa-forward-step::before {
+    content: "⏭️"
+  }
+
+  .fa-regular.fa-circle-play::before {
+    content: "▶️"
+  }
+
+  .fa-regular.fa-circle-pause::before {
+    content: "⏸️"
+  }
+
+  .fa-solid.fa-pencil::before {
+    content: "✏️"
+  }
+
+  .fa-solid.fa-check::before {
+    content: "✔️"
+  }
+
+  .fa-solid.fa-arrow-up::before {
+    content: "⬆️"
+  }
+
+  .fa-solid.fa-arrow-down::before {
+    content: "⬇️"
   }
 </style>

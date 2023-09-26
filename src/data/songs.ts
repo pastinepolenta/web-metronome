@@ -106,7 +106,19 @@ const songs: PlaylistItem[] = [
         "artist": "Blur",
         "bpm": 130,
         "position": 18
-    }
+    },
+    {
+        "title": "All the small things",
+        "artist": "Blink 182",
+        "bpm": 149,
+        "position": 19
+    },
+    {
+        "title": "Holiday",
+        "artist": "Green day",
+        "bpm": 147,
+        "position": 20
+    },
 ]
 
 export default songs
