@@ -8,9 +8,6 @@
 
 <ul>
   {#each songs as song}
-    <!-- {#if song.position === 100}
-      <li>BREAK</li>
-    {/if} -->
     <SongComponent
       title={song.title}
       artist={song.artist}

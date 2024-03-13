@@ -3,7 +3,8 @@ const songs: PlaylistItem[] = [
         "title": "Celebrity skin",
         "artist": "Hole",
         "bpm": 134,
-        "position": 1
+        "position": 100,
+        "hidden": true
     },
     {
         "title": "First date",
@@ -69,7 +70,8 @@ const songs: PlaylistItem[] = [
         "title": "Fat Lip",
         "artist": "Sum 41",
         "bpm": 98,
-        "position": 12
+        "position": 200,
+        "hidden": true
     },
     {
         "title": "Over My Head",
@@ -118,6 +120,24 @@ const songs: PlaylistItem[] = [
         "artist": "Green day",
         "bpm": 147,
         "position": 20
+    },
+    {
+        "title": "Skater boy",
+        "artist": "Avril Lavigne",
+        "bpm": 150,
+        "position": 21
+    },
+    {
+        "title": "Time Bomb",
+        "artist": "Rancid",
+        "bpm": 165,
+        "position": 22
+    },
+    {
+        "title": "Rock n roll star",
+        "artist": "Oasis",
+        "bpm": 140,
+        "position": 23
     },
 ]
 

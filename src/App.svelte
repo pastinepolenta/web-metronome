@@ -18,8 +18,12 @@
   imag[3] = -1;
   imag[4] = -1;
 
+  const notHidden = song => !song.hidden
+
   const prepareSongs = (songs) => {
-    return songs.sort(byPosition).map((song: IndexedPlaylistItem, index) => ({
+    return songs
+    .filter(notHidden)
+    .sort(byPosition).map((song: IndexedPlaylistItem, index) => ({
       ...song,
       index,
     }));
@@ -35,7 +39,6 @@
   const createAudioNodes = () => {
     audioContext = new AudioContext();
     oscillator = audioContext.createOscillator();
-    //oscillator.type = "custom";
     const periodicWave = audioContext.createPeriodicWave(real, imag, { disableNormalization: true });
     oscillator.setPeriodicWave(periodicWave)
     oscillator.frequency.setValueAtTime(

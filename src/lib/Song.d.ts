@@ -17,6 +17,10 @@ interface Indexable {
     index: number
 }
 
-type PlaylistItem = Song & Sortable & Playable
+interface Hideable {
+    hidden?: boolean
+}
+
+type PlaylistItem = Song & Sortable & Playable & Hideable
 
 type IndexedPlaylistItem = PlaylistItem & Indexable
