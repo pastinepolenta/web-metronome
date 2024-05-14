@@ -46,9 +46,9 @@
     .scale-up-center {
         animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) infinite alternate-reverse both;
         border-radius: 50%;
-        height: 30px;
-        width:  30px;
-        background: darkblue;
+        height: 20px;
+        width:  20px;
+        background: var(--darker);
     }
 
     .song {
@@ -70,7 +70,7 @@
         cursor: pointer;
         display: flex;
         align-items: center;
-        font-size: 1.2rem;
+        font-size: 1rem;
         line-height: 1.3;
     }
     .song-button:hover {
@@ -99,7 +99,7 @@
         flex: 0 0 3rem;
     }
     .symbol {
-        flex: 0 0 2rem;
+        flex: 0 0 1.2rem;
     }
     img {
         vertical-align: middle;

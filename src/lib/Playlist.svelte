@@ -2,7 +2,7 @@
   import SongComponent from "./Song.svelte";
   export let songs: PlaylistItem[];
   export let onClick;
-  export let selectedItem: PlaylistItem | undefined;
+  export let selectedItem: PlaylistItem | undefined = songs[0]
   export let isPaused: boolean;
 </script>
 
@@ -23,6 +23,6 @@
 
 <style>
   ul {
-    margin-bottom: 10rem;
+    margin-top: 5rem;
   }
 </style>

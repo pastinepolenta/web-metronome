@@ -156,37 +156,37 @@
     <div class="actions-left">
       {#if isEditing}
         <button class="action action-small" on:click={handleEditMode}>
-          <i class="fa-solid fa-check" />
+          <span class="material-symbols-rounded">check</span>
         </button>
         <button class="action action-small" on:click={handleMoveUp}>
-          <i class="fa-solid fa-arrow-up" />
+          <span class="material-symbols-rounded">arrow_upward</span>
         </button>
         <button class="action action-small" on:click={handleMoveDown}>
-          <i class="fa-solid fa-arrow-down" />
+          <span class="material-symbols-rounded">arrow_downward</span>
         </button>
       {:else}
         <button class="action action-small" on:click={handleEditMode}>
-          <i class="fa-solid fa-pencil" />
+          <span class="material-symbols-rounded">edit</span>
         </button>
       {/if}
     </div>
     <div class="actions-right">
       {#if !isEditing}
         {#if selectedItem}
-          <button class="action" on:click={handlePrevious}>
-            <i class="fa-solid fa-backward-step" />
+          <button disabled={selectedItem.index === 0} class="action" on:click={handlePrevious}>
+            <span class="material-symbols-rounded">skip_previous</span>
           </button>
           {#if isPaused}
             <button class="action" on:click={handleResume}>
-              <i class="fa-regular fa-circle-play" />
+              <span class="material-symbols-rounded">play_arrow</span>
             </button>
           {:else}
             <button class="action" on:click={handlePause}>
-              <i class="fa-regular fa-circle-pause" />
+              <span class="material-symbols-rounded">pause</span>
             </button>
           {/if}
-          <button class="action" on:click={handleNext}>
-            <i class="fa-solid fa-forward-step" />
+          <button disabled={selectedItem.index === sortedSongs.length - 1} class="action" on:click={handleNext}>
+            <span class="material-symbols-rounded">skip_next</span>
           </button>
         {/if}
       {/if}
@@ -201,7 +201,7 @@
 
   .actions-bar {
     position: fixed;
-    bottom: 0;
+    top: 0;
     left: 0;
     background: var(--main);
     width: 100%;
@@ -224,48 +224,27 @@
     background: transparent;
     color: white;
     border: 0 none;
-    padding: 0.2rem .5rem;
     border-radius: 2px;
     display: block;
-    font-size: 4rem;
     box-sizing: border-box;
-    border-left: 1px solid white;
+    font-size: 4rem;
+    line-height: 1;
+    padding: 0;
+
+    &:disabled {
+      color: rgb(167, 118, 148);
+    }
   }
 
   .action-small {
+    padding: 0;
     font-size: 2rem;
-    padding: 0 1.5rem;
   }
-
-  .fa-solid.fa-backward-step::before {
-    content: "⏮️"
-  }
-
-  .fa-solid.fa-forward-step::before {
-    content: "⏭️"
-  }
-
-  .fa-regular.fa-circle-play::before {
-    content: "▶️"
-  }
-
-  .fa-regular.fa-circle-pause::before {
-    content: "⏸️"
-  }
-
-  .fa-solid.fa-pencil::before {
-    content: "✏️"
-  }
-
-  .fa-solid.fa-check::before {
-    content: "✔️"
-  }
-
-  .fa-solid.fa-arrow-up::before {
-    content: "⬆️"
-  }
-
-  .fa-solid.fa-arrow-down::before {
-    content: "⬇️"
+  
+  .material-symbols-rounded {
+    font-size: inherit;
+    padding: 0;
+    line-height: 1;
+    display: block;
   }
 </style>

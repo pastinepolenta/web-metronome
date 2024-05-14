@@ -31,6 +31,9 @@ const vitePWAconfig: Partial<VitePWAOptions> = {
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  server: {
+    host: '0.0.0.0'
+  },
   plugins: [
     VitePWA(vitePWAconfig),
     svelte(), 

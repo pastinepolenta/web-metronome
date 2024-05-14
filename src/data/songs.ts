@@ -1,144 +1,150 @@
-const songs: PlaylistItem[] = [
+const songs: Song[] = [
     {
-        "title": "Celebrity skin",
-        "artist": "Hole",
-        "bpm": 134,
-        "position": 100,
-        "hidden": true
+        "id": "rock",
+        "title": "Rock n roll star",
+        "artist": "Oasis",
+        "bpm": 140
     },
     {
-        "title": "First date",
-        "artist": "Blink 182",
-        "bpm": 96,
-        "position": 2
-    },
-    {
+        "id": "park",
         "title": "Parklife",
         "artist": "Blur",
         "bpm": 138,
-        "position": 3
     },
     {
+        "id": "all",
         "title": "All star",
         "artist": "Smash Mouth",
         "bpm": 104,
-        "position": 4
     },
     {
-        "title": "Supersonic",
-        "artist": "Oasis",
-        "bpm": 115,
-        "position": 5
-    },
-    {
-        "title": "Teenage Dirtbag",
-        "artist": "Wheatus",
-        "bpm": 95,
-        "position": 6
-    },
-    {
-        "title": "American idiot",
-        "artist": "Green Day",
-        "bpm": 186,
-        "position": 7
-    },
-    {
-        "title": "My own worst enemy",
-        "artist": "Lit",
-        "bpm": 103,
-        "position": 8
-    },
-    {
-        "title": "I bet you look good on the dancefloor",
-        "artist": "Arctic Monkeys",
-        "bpm": 204,
-        "position": 9
-    },
-    {
+        "id": "whats",
         "title": "What's my age again",
         "artist": "Blink 182",
-        "bpm": 160,
-        "position": 10
+        "bpm": 160
     },
     {
-        "title": "No Cigar",
-        "artist": "Millencollin",
-        "bpm": 158,
-        "position": 11
-    },
-    {
-        "title": "Fat Lip",
-        "artist": "Sum 41",
-        "bpm": 98,
-        "position": 200,
+        "id": "celeb",
+        "title": "Celebrity skin",
+        "artist": "Hole",
+        "bpm": 134,
         "hidden": true
     },
     {
+        "id": "first",
+        "title": "First date",
+        "artist": "Blink 182",
+        "bpm": 96
+    },
+    {
+        "id": "super",
+        "title": "Supersonic",
+        "artist": "Oasis",
+        "bpm": 115
+    },
+    {
+        "id": "teenage",
+        "title": "Teenage Dirtbag",
+        "artist": "Wheatus",
+        "bpm": 95,
+    },
+    {
+        "id": "american",
+        "title": "American idiot",
+        "artist": "Green Day",
+        "bpm": 186
+    },
+    {
+        "id": "myown",
+        "title": "My own worst enemy",
+        "artist": "Lit",
+        "bpm": 103
+    },
+    {
+        "id": "ibet",
+        "title": "I bet you look good on the dancefloor",
+        "artist": "Arctic Monkeys",
+        "bpm": 204,
+    },
+    {
+        "id": "nocigar",
+        "title": "No Cigar",
+        "artist": "Millencollin",
+        "bpm": 158
+    },
+    {
+        "id": "fat",
+        "title": "Fat Lip",
+        "artist": "Sum 41",
+        "bpm": 98,
+        "hidden": true
+    },
+    {
+        "id": "over",
         "title": "Over My Head",
         "artist": "Lit",
         "bpm": 95,
-        "position": 13
     },
     {
+        "id": "pretender",
         "title": "The pretender",
         "artist": "Foo Fighters",
-        "bpm": 172,
-        "position": 14
+        "bpm": 172
     },
     {
+        "id": "everlong",
         "title": "Everlong",
         "artist": "Foo Fighters",
-        "bpm": 158,
-        "position": 15
+        "bpm": 158
     },
     {
+        "id": "brightside",
         "title": "Mr. Brightside",
         "artist": "Killers",
-        "bpm": 148,
-        "position": 16
+        "bpm": 148
     },
     {
+        "id": "monkey",
         "title": "Monkey Wrench",
         "artist": "Foo Fighters",
-        "bpm": 174,
-        "position": 17
+        "bpm": 174
     },
     {
+        "id": "song2",
         "title": "Song 2",
         "artist": "Blur",
-        "bpm": 130,
-        "position": 18
+        "bpm": 130
     },
     {
+        "id": "allthe",
         "title": "All the small things",
         "artist": "Blink 182",
-        "bpm": 149,
-        "position": 19
+        "bpm": 149
     },
     {
+        "id": "holiday",
         "title": "Holiday",
         "artist": "Green day",
-        "bpm": 147,
-        "position": 20
+        "bpm": 147
     },
     {
+        "id": "skater",
         "title": "Skater boy",
         "artist": "Avril Lavigne",
-        "bpm": 150,
-        "position": 21
+        "bpm": 150
     },
     {
+        "id": "timebomb",
         "title": "Time Bomb",
         "artist": "Rancid",
-        "bpm": 165,
-        "position": 22
+        "bpm": 165
     },
     {
-        "title": "Rock n roll star",
-        "artist": "Oasis",
-        "bpm": 140,
-        "position": 23
-    },
+        "id": "reptilia",
+        "title": "Reptilia",
+        "artist": "The strokes",
+        "bpm": 158
+    }
 ]
 
 export default songs

@@ -1,4 +1,5 @@
-type Song = {
+interface Song extends Hideable {
+    id: string
     title: string
     artist: string
     bpm: number
@@ -22,5 +23,7 @@ interface Hideable {
 }
 
 type PlaylistItem = Song & Sortable & Playable & Hideable
+
+type SetlistItem = Song[id]
 
 type IndexedPlaylistItem = PlaylistItem & Indexable

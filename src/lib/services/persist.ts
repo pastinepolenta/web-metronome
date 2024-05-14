@@ -1,10 +1,22 @@
 import songs from '../../data/songs'
+import setlist from '../../data/setlists/2024-07-08'
 
-export const initData = () => {
+const setlistSongs: PlaylistItem[] = setlist.map((id, index) => {
+    const song = songs.find(song => song.id === id)
+    if (!song) {
+        throw new Error(`Missing song for id ${id}`)
+    }
+    return {
+        ...song,
+        position: index
+    }
+})
+
+export const initData = (): PlaylistItem[] => {
     const existingData = loadData()
     if (!existingData) {
-        saveData(songs)
-        return loadData()
+        saveData(setlistSongs)
+        return setlistSongs
     }
     return existingData
 }
