@@ -4,19 +4,23 @@
 
   const byPosition = (a, b) => a.position - b.position;
 
-  const CLICK_FREQUENCY = 1000;
-  const real = new Float32Array(2);
-  const imag = new Float32Array(2);
-  real[0] = 0;
-  real[1] = 1;
-  real[2] = .3;
-  real[3] = 1;
-  real[4] = 1;
-  imag[0] = 0;
-  imag[1] = -1;
-  imag[2] = .3;
-  imag[3] = -1;
-  imag[4] = -1;
+  const CLICK_FREQUENCY = 700;
+  
+  // const real = new Float32Array(2);
+  const real = new Float32Array([0, 1, 0, 1, 1])
+  // real[0] = 0;
+  // real[1] = 1;
+  // real[2] = .3;
+  // real[3] = 1;
+  // real[4] = 1;
+  // real[4] = 1;
+
+  const imag = new Float32Array([0, -1, 0, -1, -1]);
+  // imag[0] = 0;
+  // imag[1] = -1;
+  // imag[2] = .3;
+  // imag[3] = -1;
+  // imag[4] = -1;
 
   const notHidden = song => !song.hidden
 
@@ -29,55 +33,63 @@
     }));
   };
 
+  const SAMPLE_RATE = 48000
   let sortedSongs: IndexedPlaylistItem[] = prepareSongs(initData());
   let selectedItem: IndexedPlaylistItem | undefined = sortedSongs[0];
   let audioContext: AudioContext;
-  let oscillator: OscillatorNode;
+  let gainNode: GainNode
+  let oscillator: OscillatorNode
+
+  audioContext = new AudioContext({
+    latencyHint: 'interactive',
+    sampleRate: SAMPLE_RATE
+  });
+
+  const periodicWave = audioContext.createPeriodicWave(
+    real,
+    imag,
+    { disableNormalization: true }
+  );
+
   let isPaused: boolean = true;
   let isEditing: boolean = false;
-  
-  const createAudioNodes = () => {
-    audioContext = new AudioContext();
-    oscillator = audioContext.createOscillator();
-    const periodicWave = audioContext.createPeriodicWave(real, imag, { disableNormalization: true });
-    oscillator.setPeriodicWave(periodicWave)
-    oscillator.frequency.setValueAtTime(
-      CLICK_FREQUENCY,
-      audioContext.currentTime
-    );
-    oscillator.connect(audioContext.destination);
-  };
+  const noteLength = 0.03;
+  const maximumSongMinutes = 15;
+  const maximumSongSeconds = maximumSongMinutes * 60
 
-  const loopSound = (bpm) => {
-    createAudioNodes();
-    const delta = 60 / bpm;
-    const noteLength = 0.025;
-    const maximumSongMinutes = 15;
-    const now = audioContext.currentTime;
-    oscillator.frequency.setValueAtTime(CLICK_FREQUENCY, now);
-    oscillator.frequency.setValueAtTime(0, now + noteLength);
-    for (var i = 1; i < bpm * maximumSongMinutes; i++) {
-      const currentDelta = delta * i;
-      oscillator.frequency.setValueAtTime(CLICK_FREQUENCY, now + currentDelta);
-      oscillator.frequency.setValueAtTime(0, now + currentDelta + noteLength);
+  const loopSound = (bpm: number) => {
+    oscillator.start()
+    const beatFrequencyInSeconds = 60 / bpm
+
+    for (
+      let index = audioContext.currentTime; index < maximumSongSeconds; index += beatFrequencyInSeconds
+    ) {
+      gainNode.gain.setValueAtTime(1, index)
+      const muteTime = index + noteLength
+      gainNode.gain.setValueAtTime(0, muteTime)
     }
-    oscillator.start();
   };
 
   const handlePlaylistSelection = (item: IndexedPlaylistItem) => {
-    if (oscillator) {
-      oscillator.stop();
-    }
     selectedItem = item;
-    loopSound(item.bpm);
     isPaused = false;
+    oscillator = audioContext.createOscillator();
+    gainNode = audioContext.createGain();
+    oscillator.setPeriodicWave(periodicWave)
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    oscillator.frequency.value = CLICK_FREQUENCY
+
+    loopSound(item.bpm);
   };
 
+  const stopCurrent = () => {
+    oscillator.stop()
+  }
+
   const handlePause = () => {
-    if (oscillator) {
-      oscillator.stop();
-      isPaused = true;
-    }
+    isPaused = true;
+    stopCurrent()
   };
 
   const handleResume = () => {
@@ -88,21 +100,17 @@
   };
 
   const handlePrevious = () => {
+    stopCurrent()
     const currentIndex = selectedItem.index;
     const prevItem = sortedSongs[currentIndex - 1];
-    if (oscillator) {
-      oscillator.stop();
-    }
     selectedItem = prevItem;
     isPaused = true;
   };
 
   const handleNext = () => {
+    stopCurrent()
     const currentIndex = selectedItem.index;
     const nextItem = sortedSongs[currentIndex + 1];
-    if (oscillator) {
-      oscillator.stop();
-    }
     selectedItem = nextItem;
     isPaused = true;
   };
