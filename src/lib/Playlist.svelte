@@ -12,6 +12,7 @@
       title={song.title}
       artist={song.artist}
       bpm={song.bpm}
+      extra={song.extra}
       isPlaying={selectedItem?.title === song.title}
       {isPaused}
       onClick={() => {

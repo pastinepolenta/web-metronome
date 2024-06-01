@@ -3,6 +3,7 @@
     export let title: PlaylistItem["title"];
     export let artist: PlaylistItem["artist"];
     export let bpm: PlaylistItem["bpm"];
+    export let extra: PlaylistItem["extra"];
     export let isPlaying: PlaylistItem["isPlaying"] = false;
     export let isPaused: PlaylistItem["isPaused"] = false;
 </script>
@@ -11,14 +12,14 @@
     <button class="song-button" on:click={onClick} disabled={isPlaying}>
         <span class="info">
             <span class="symbol">
-                {#if isPlaying}
-            {#if isPaused}
-                <i class="fa-solid fa-pause" />
-            {:else}
-                <!-- <img height={30} src={wave} alt="" /> -->
-                <div class="scale-up-center"></div>
+            {#if isPlaying}
+                {#if isPaused}
+                    <i class="fa-solid fa-pause" />
+                {:else}
+                    <!-- <img height={30} src={wave} alt="" /> -->
+                    <div class="scale-up-center"></div>
+                {/if}
             {/if}
-        {/if}
             </span>
             <span class="title">
                 {title.slice(0, 18)}{title.length > 18 ? "..." : ""}
@@ -28,6 +29,11 @@
             </span>
             <span class="bpm">
             {bpm}
+            {#if !!extra}
+                <span class="extra">
+                    (+{extra})
+                </span>
+            {/if}
             </span>
         </span>
     </button>
@@ -96,7 +102,10 @@
     }
     .bpm {
         font-family: 'Courier New', Courier, monospace;
-        flex: 0 0 3rem;
+        flex: 0 0 5rem;
+    }
+    .extra {
+        font-size: 0.8rem;
     }
     .symbol {
         flex: 0 0 1.2rem;

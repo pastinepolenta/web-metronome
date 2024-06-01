@@ -3,7 +3,8 @@ const songs: Song[] = [
         "id": "rock",
         "title": "Rock n roll star",
         "artist": "Oasis",
-        "bpm": 140
+        "bpm": 140,
+        "extra": 10
     },
     {
         "id": "park",
