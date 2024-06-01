@@ -23,7 +23,4 @@
 </ul>
 
 <style>
-  ul {
-    margin-top: 5rem;
-  }
 </style>
