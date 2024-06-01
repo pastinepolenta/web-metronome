@@ -4,23 +4,18 @@
 
   const byPosition = (a, b) => a.position - b.position;
 
-  const CLICK_FREQUENCY = 700;
-  
-  // const real = new Float32Array(2);
-  const real = new Float32Array([0, 1, 0, 1, 1])
-  // real[0] = 0;
-  // real[1] = 1;
-  // real[2] = .3;
-  // real[3] = 1;
-  // real[4] = 1;
-  // real[4] = 1;
-
-  const imag = new Float32Array([0, -1, 0, -1, -1]);
-  // imag[0] = 0;
-  // imag[1] = -1;
-  // imag[2] = .3;
-  // imag[3] = -1;
-  // imag[4] = -1;
+  const CLICK_FREQUENCY = 500;
+  // const real = new Float32Array([0, 1, 0, 1, 1, 0])
+  // const imag = new Float32Array([1, -.1, -.1, -0.1, -.1, -1]);
+  const real = new Float32Array(2)
+  const imag = new Float32Array(2)
+  const OFFSET = 0.7
+  const PHASE = 0.35
+  const SHIFT = 2 * Math.PI * PHASE
+  real[0] = 0
+  real[1] = 0 * Math.cos(SHIFT) - 1 * Math.sin(SHIFT)
+  imag[0] = 0
+  imag[1] = 0 * Math.sin(SHIFT) + 1 * Math.cos(SHIFT)
 
   const notHidden = song => !song.hidden
 
@@ -53,7 +48,7 @@
 
   let isPaused: boolean = true;
   let isEditing: boolean = false;
-  const noteLength = 0.03;
+  const noteLength = 0.1;
   const maximumSongMinutes = 15;
   const maximumSongSeconds = maximumSongMinutes * 60
 
@@ -64,9 +59,9 @@
     for (
       let index = audioContext.currentTime; index < maximumSongSeconds; index += beatFrequencyInSeconds
     ) {
-      gainNode.gain.setValueAtTime(1, index)
       const muteTime = index + noteLength
       gainNode.gain.setValueAtTime(0, muteTime)
+      gainNode.gain.setValueAtTime(1, index)
     }
   };
 
@@ -75,7 +70,8 @@
     isPaused = false;
     oscillator = audioContext.createOscillator();
     gainNode = audioContext.createGain();
-    oscillator.setPeriodicWave(periodicWave)
+    //oscillator.setPeriodicWave(periodicWave)
+    oscillator.type = 'square'
     oscillator.connect(gainNode);
     gainNode.connect(audioContext.destination);
     oscillator.frequency.value = CLICK_FREQUENCY
