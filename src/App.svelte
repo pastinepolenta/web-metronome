@@ -125,7 +125,7 @@
     }
   };
 
-  const handlePlaylistSelection = (item: IndexedPlaylistItem) => {
+  const playItem = (item: IndexedPlaylistItem) => {
     selectedItem = item;
     isPaused = false;
     oscillator = audioContext.createOscillator();
@@ -148,11 +148,16 @@
     stopCurrent()
   };
 
+  const handlePlaylistSelection = (item) => {
+    handlePause()
+    selectedItem = item
+  }
+
   const handleResume = () => {
     if (!selectedItem) {
       return;
     }
-    handlePlaylistSelection(selectedItem);
+    playItem(selectedItem);
   };
 
   const handlePrevious = () => {
