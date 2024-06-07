@@ -7,24 +7,17 @@ const vitePWAconfig: Partial<VitePWAOptions> = {
     globPatterns: ['**\/*.{ts,js,css,html,svg,png,gif,woff2}'],
     runtimeCaching: [
       {
-        urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-        handler: 'CacheFirst',
+        urlPattern: /^https:\/\/fonts\.googleapis\.com/,
+        handler: 'StaleWhileRevalidate',
         options: {
-          cacheName: 'google-fonts-cache',
-          expiration: {
-            maxEntries: 10,
-            maxAgeSeconds: 60 * 60 * 24 * 365 // <== 365 days
-          },
-          cacheableResponse: {
-            statuses: [0, 200]
-          }
+          cacheName: "google-fonts-stylesheets"
         }
       },
       {
-        urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+        urlPattern: /^https:\/\/fonts\.gstatic\.com/,
         handler: 'CacheFirst',
         options: {
-          cacheName: 'gstatic-fonts-cache',
+          cacheName: "google-fonts-webfonts",
           expiration: {
             maxEntries: 10,
             maxAgeSeconds: 60 * 60 * 24 * 365 // <== 365 days
