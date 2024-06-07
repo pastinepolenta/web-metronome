@@ -140,7 +140,9 @@
   };
 
   const stopCurrent = () => {
-    oscillator.stop()
+    if (oscillator) {
+      oscillator.stop()
+    }
   }
 
   const handlePause = () => {

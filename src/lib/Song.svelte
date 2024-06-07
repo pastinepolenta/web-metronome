@@ -22,7 +22,7 @@
             {/if}
             </span>
             <span class="title">
-                {title.slice(0, 25)}{title.length > 25 ? "..." : ""}
+                {title.slice(0, 15).trim()}{title.length > 15 ? "..." : ""}
             </span>
             <span class="artist">
                 {artist}
@@ -59,7 +59,7 @@
 
     .song {
         background: black;
-        padding: 0.3rem;
+        padding: 0.2rem;
         padding-right: 0.1rem;
         margin: 0.1rem;
     }
