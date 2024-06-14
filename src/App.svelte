@@ -107,15 +107,17 @@
   let isPaused: boolean = true;
   let isEditing: boolean = false;
   const noteLength = 0.2;
-  const maximumSongMinutes = 15;
+  const maximumSongMinutes = 30;
   const maximumSongSeconds = maximumSongMinutes * 60
 
   const loopSound = (bpm: number) => {
+    const currentTime = audioContext.currentTime
+    gainNode.gain.setValueAtTime(0, currentTime);
     oscillator.start()
     const beatFrequencyInSeconds = 60 / bpm
 
     for (
-      let index = audioContext.currentTime; index < maximumSongSeconds; index += beatFrequencyInSeconds
+      let index = currentTime; index < maximumSongSeconds; index += beatFrequencyInSeconds
     ) {
       const muteTime = index + noteLength
       //gainNode.gain.setValueAtTime(0, muteTime)
@@ -141,7 +143,10 @@
 
   const stopCurrent = () => {
     if (oscillator) {
-      oscillator.stop()
+      if (oscillator.context.state === 'running') {
+        oscillator.stop()
+      }
+      oscillator = undefined
     }
   }
 
