@@ -4,6 +4,7 @@ interface Song extends Hideable {
     artist: string
     bpm: number
     extra?: number
+    length: number
 }
 
 interface Sortable {

@@ -1,5 +1,5 @@
 import songs from '../../data/songs'
-import setlist from '../../data/setlists/2024-07-08'
+import setlist from '../../data/setlists/2025-04-16'
 
 const setlistSongs: PlaylistItem[] = setlist.map((id, index) => {
     const song = songs.find(song => song.id === id)
