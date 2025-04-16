@@ -188,7 +188,7 @@ const songs: Song[] = [
         "id": "buffy",
         "title": "Buffy theme",
         "artist": "?",
-        "bpm": 195,
+        "bpm": 95,
         "length": 100
     },
 ]
