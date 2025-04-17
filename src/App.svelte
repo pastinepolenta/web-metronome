@@ -26,7 +26,8 @@
   const playItem = (item: IndexedPlaylistItem) => {
     selectedItem = item;
     isPaused = false;
-    startMetronome(item)
+    const bpm = item.bpm + (item.extra || 0)
+    startMetronome(bpm)
   };
 
   const stopCurrent = () => {
