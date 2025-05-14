@@ -2,7 +2,7 @@ const songs: SetlistItem[] = [
     "rock",
     "ibet",
     "park",
-    "all",
+    "allstar",
     "whats",
     "skater",
     "myown",

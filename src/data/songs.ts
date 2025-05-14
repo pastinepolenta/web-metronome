@@ -15,7 +15,7 @@ const songs: Song[] = [
         "length": 185
     },
     {
-        "id": "all",
+        "id": "allstar",
         "title": "All star",
         "artist": "Smash Mouth",
         "bpm": 104,
