@@ -31,7 +31,7 @@
             {bpm}
             {#if !!extra}
                 <span class="extra">
-                    (+{extra})
+                    ({extra > 0 ? '+' : '' }{extra})
                 </span>
             {/if}
             </span>

@@ -169,6 +169,8 @@
     min-height: 4.5rem;
     align-items: center;
     justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
   }
 
   .actions-left {

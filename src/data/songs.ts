@@ -47,7 +47,8 @@ const songs: Song[] = [
         "id": "super",
         "title": "Supersonic",
         "artist": "Oasis",
-        "bpm": 115,
+        "bpm": 104,
+        "extra": 10,
         "length": 284
     },
     {
@@ -173,9 +174,10 @@ const songs: Song[] = [
     {
         "id": "roots",
         "title": "Roots radicals",
-        "artist": "Randic",
+        "artist": "Rancid",
         "bpm": 162,
-        "length": 150
+        "length": 150,
+        "extra": -5
     },
     {
         "id": "lastresort",
