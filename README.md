@@ -39,3 +39,8 @@ The code is minimalistic on purpose and this it just a first version that can be
 ## Roadmap
 
 See [./TODO.md](./TODO.md)
+
+## License
+
+This project is licensed under the GNU Affero General Public License v3.0.
+See [COPYING](./COPYING) for the full license text.
