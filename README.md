@@ -12,7 +12,7 @@ By leveraging web technologies and modern browser's capabilities we can have a f
 
 - 🌐 100% client side, works also offline
 - 📱 can be installed as Progressive Web App ("add to home screen")
-- ⏲ performance as close to real time as possible with the [AudioContext]([url](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext)) API
+- ⏲ performance as close to real time as possible with the [AudioContext](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext) API
 - 📃 songs setlist configurable via JSON file or at runtime via UI and persisted in local storage
 - self-hostable for free on any CDN ( I use Netlify )
 - 🎵 woodblock sound crafted with JS APIs
@@ -33,7 +33,7 @@ If you experience issues feel free to reach out.
 
 ## Development
 
-This project was build with [Svelte]([url](https://svelte.dev/)) to reduce the run-time dependencies and JS parsing to a minimum.
+This project was build with [Svelte](https://svelte.dev/) to reduce the run-time dependencies and JS parsing to a minimum.
 The code is minimalistic on purpose and this it just a first version that can benefit from some revision.
 
 ## Roadmap
