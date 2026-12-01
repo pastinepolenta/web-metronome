@@ -115,4 +115,25 @@
         position: absolute;
         left: 0;
     }
+
+    @media print {
+        .song {
+            border-bottom: 1px solid #ccc;
+            padding: 0.2rem 0;
+            background: transparent;
+        }
+
+        .song button { 
+            color: black;
+            width: 100%;
+        }
+
+        .artist {
+            display: none;
+        }
+
+        .bpm {
+            display: none;
+        }
+    }
 </style>

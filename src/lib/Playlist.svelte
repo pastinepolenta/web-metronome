@@ -26,4 +26,12 @@
   ul {
     margin-top: 6rem;
   }
+
+  @media print {
+    ul {
+      margin-top: 1rem;
+      columns: 2;
+      column-rule: solid 2px;
+    }
+  }
 </style>
